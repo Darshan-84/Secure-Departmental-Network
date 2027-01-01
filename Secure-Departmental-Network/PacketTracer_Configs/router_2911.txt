@@ -1,0 +1,61 @@
+! Cisco 2911 - router-on-a-stick
+enable
+configure terminal
+hostname DEPT-R1
+no ip domain-lookup
+
+interface gigabitEthernet0/0
+ no shutdown
+ exit
+
+interface gigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ exit
+
+interface gigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ exit
+
+interface gigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip access-group STUDENT-SERVER-FILTER in
+ exit
+
+interface gigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+ exit
+
+! Students may use the departmental web server, but not its FTP service.
+ip access-list extended STUDENT-SERVER-FILTER
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.40.10 eq 80
+ permit tcp 192.168.30.0 0.0.0.255 host 192.168.40.10 eq 443
+ deny tcp 192.168.30.0 0.0.0.255 host 192.168.40.10 eq 21
+ deny ip 192.168.30.0 0.0.0.255 192.168.40.0 0.0.0.255
+ permit ip any any
+ exit
+
+! SSH-only remote administration. Replace these example secrets.
+ip domain-name dept.local
+username netadmin privilege 15 secret ChangeThisPassword123!
+enable secret ChangeThisEnableSecret123!
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ exec-timeout 5 0
+ exit
+
+end
+write memory
+
+! Verify:
+! show ip interface brief
+! show vlan brief (on switch)
+! show access-lists
+! show ip ssh
+! show running-config

@@ -1,0 +1,7 @@
+scenario,trial,secure_attempts,secure_successes,file_size_mb,file_transfer_time_s,response_time_ms,packets_sent,packets_received,total_bytes,payload_bytes
+Low,1,10,10,5,4.2,12,100,99,12000,10000
+Low,2,10,10,5,4.0,11,100,100,11800,10000
+Medium,1,10,9,5,5.8,28,200,194,25000,20000
+Medium,2,10,10,5,5.5,25,200,196,24800,20000
+High,1,10,8,5,8.9,75,300,270,39000,30000
+High,2,10,9,5,8.2,68,300,276,38500,30000

@@ -1,0 +1,51 @@
+! Cisco 2960 - access VLANs and trunk uplink
+enable
+configure terminal
+hostname DEPT-SW1
+
+vlan 10
+ name ADMIN
+vlan 20
+ name FACULTY
+vlan 30
+ name STUDENTS
+vlan 40
+ name SERVERS
+exit
+
+interface range fastEthernet0/1-2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+
+interface range fastEthernet0/3-4
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+
+interface range fastEthernet0/5-6
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+
+interface fastEthernet0/7
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+exit
+
+interface gigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+
+end
+write memory
+
+! Verify:
+! show vlan brief
+! show interfaces trunk

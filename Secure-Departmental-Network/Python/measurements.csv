@@ -1,0 +1,2 @@
+scenario,trial,secure_attempts,secure_successes,file_size_mb,file_transfer_time_s,response_time_ms,packets_sent,packets_received,total_bytes,payload_bytes,
+Low,1,2,2,5.31,24.206,0,4,4,0,0

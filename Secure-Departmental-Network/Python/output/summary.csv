@@ -1,0 +1,2 @@
+scenario,secure_communication_rate_pct,avg_file_transfer_time_s,avg_response_time_ms,packet_delivery_ratio_pct,communication_overhead_pct,trials
+Low,100.0,24.206,0.0,100.0,,1
